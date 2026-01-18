@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pune Route Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Top Notification Bar -->
+    <div class="notification-bar">
+        <div class="notification-info">
+            <div class="notification-icon">
+                <i class="fas fa-exclamation"></i>
+            </div>
+            <div class="notification-text">Loading Pune routes...</div>
+        </div>
+        <div class="notification-time">--:--</div>
+        <div class="notification-actions">
+            <button class="notification-btn" id="refresh-notifications">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <button class="notification-btn" id="clear-notifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <!-- Content will be loaded here dynamically -->
+        <div class="loading-spinner" id="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading Pune Route Manager...</p>
+        </div>
+    </main>
+    
+    <!-- Bottom Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" data-page="routes">
+            <i class="fas fa-route"></i>
+            <span>Pune Routes</span>
+            <span class="nav-badge" id="routes-badge">4</span>
+        </a>
+        <a href="#" class="nav-item" data-page="analytics">
+            <i class="fas fa-chart-bar"></i>
+            <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </a>
+    </nav>
+    
+    <!-- Modals Container -->
+    <div id="modals-container"></div>
+    
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
